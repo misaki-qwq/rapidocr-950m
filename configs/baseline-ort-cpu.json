@@ -1,0 +1,18 @@
+{
+  "name": "baseline-ort-cpu",
+  "regime": "L0",
+  "runner": "rapidocr_950m.runners:build_runner",
+  "runner_cfg": {
+    "kind": "stock",
+    "engine": "onnxruntime"
+  },
+  "dataset_manifest": "dataset/manifest.json",
+  "golden_path": "bench/golden_fp32.json",
+  "require_ac": true,
+  "vram_cap_mib": 1750,
+  "ram_cap_gib": 6.0,
+  "temp_cap_c": 82,
+  "warmup_reps": 0,
+  "reps": 1,
+  "stream_workers": 1
+}

@@ -1,0 +1,1954 @@
+{
+  "PP-OCRv6_det_medium.onnx": {
+    "file": "PP-OCRv6_det_medium.onnx",
+    "ir_version": 10,
+    "opset": [
+      11
+    ],
+    "num_nodes": 597,
+    "op_counts": {
+      "Identity": 202,
+      "Add": 174,
+      "Conv": 122,
+      "Mul": 31,
+      "Relu": 16,
+      "Div": 13,
+      "Erf": 13,
+      "Resize": 6,
+      "ReduceMean": 5,
+      "HardSigmoid": 5,
+      "BatchNormalization": 4,
+      "Concat": 2,
+      "ConvTranspose": 2,
+      "MaxPool": 1,
+      "Sigmoid": 1
+    },
+    "num_convs": 122,
+    "num_parallel_conv_fanouts": 18,
+    "parallel_groups_sample": [
+      {
+        "shared_input": "p2o.pd_op.add.14.0",
+        "num_branches": 2,
+        "branches": [
+          {
+            "conv_idx": 73,
+            "w_shape": [
+              128,
+              1,
+              3,
+              3
+            ],
+            "k": [
+              3,
+              3
+            ],
+            "group": 128,
+            "chain": [
+              "Conv(3, 3)(g=128,s=(2, 2))"
+            ],
+            "sink_tensor": "p2o.pd_op.depthwise_conv2d.2.0",
+            "next_ops": [
+              "Add(74)"
+            ]
+          },
+          {
+            "conv_idx": 305,
+            "w_shape": [
+              256,
+              128,
+              1,
+              1
+            ],
+            "k": [
+              1,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 1)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.44.0",
+            "next_ops": [
+              "Add(313)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.27.0",
+        "num_branches": 2,
+        "branches": [
+          {
+            "conv_idx": 134,
+            "w_shape": [
+              256,
+              1,
+              3,
+              3
+            ],
+            "k": [
+              3,
+              3
+            ],
+            "group": 256,
+            "chain": [
+              "Conv(3, 3)(g=256,s=(2, 2))"
+            ],
+            "sink_tensor": "p2o.pd_op.depthwise_conv2d.5.0",
+            "next_ops": [
+              "Add(135)"
+            ]
+          },
+          {
+            "conv_idx": 304,
+            "w_shape": [
+              256,
+              256,
+              1,
+              1
+            ],
+            "k": [
+              1,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 1)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.43.0",
+            "next_ops": [
+              "Add(310)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.50.0",
+        "num_branches": 2,
+        "branches": [
+          {
+            "conv_idx": 241,
+            "w_shape": [
+              512,
+              1,
+              3,
+              3
+            ],
+            "k": [
+              3,
+              3
+            ],
+            "group": 512,
+            "chain": [
+              "Conv(3, 3)(g=512,s=(2, 2))"
+            ],
+            "sink_tensor": "p2o.pd_op.depthwise_conv2d.10.0",
+            "next_ops": [
+              "Add(242)"
+            ]
+          },
+          {
+            "conv_idx": 303,
+            "w_shape": [
+              256,
+              512,
+              1,
+              1
+            ],
+            "k": [
+              1,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 1)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.42.0",
+            "next_ops": [
+              "Add(307)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.74.0",
+        "num_branches": 2,
+        "branches": [
+          {
+            "conv_idx": 339,
+            "w_shape": [
+              64,
+              64,
+              3,
+              3
+            ],
+            "k": [
+              3,
+              3
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(3, 3)(g=1,s=(2, 2))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.49.0",
+            "next_ops": [
+              "Add(340)"
+            ]
+          },
+          {
+            "conv_idx": 348,
+            "w_shape": [
+              64,
+              1,
+              9,
+              9
+            ],
+            "k": [
+              9,
+              9
+            ],
+            "group": 64,
+            "chain": [
+              "Conv(9, 9)(g=64,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.depthwise_conv2d.17.0",
+            "next_ops": [
+              "Add(349)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.75.0",
+        "num_branches": 2,
+        "branches": [
+          {
+            "conv_idx": 342,
+            "w_shape": [
+              64,
+              64,
+              3,
+              3
+            ],
+            "k": [
+              3,
+              3
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(3, 3)(g=1,s=(2, 2))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.50.0",
+            "next_ops": [
+              "Add(343)"
+            ]
+          },
+          {
+            "conv_idx": 354,
+            "w_shape": [
+              64,
+              1,
+              9,
+              9
+            ],
+            "k": [
+              9,
+              9
+            ],
+            "group": 64,
+            "chain": [
+              "Conv(9, 9)(g=64,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.depthwise_conv2d.18.0",
+            "next_ops": [
+              "Add(355)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.76.0",
+        "num_branches": 2,
+        "branches": [
+          {
+            "conv_idx": 345,
+            "w_shape": [
+              64,
+              64,
+              3,
+              3
+            ],
+            "k": [
+              3,
+              3
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(3, 3)(g=1,s=(2, 2))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.51.0",
+            "next_ops": [
+              "Add(346)"
+            ]
+          },
+          {
+            "conv_idx": 360,
+            "w_shape": [
+              64,
+              1,
+              9,
+              9
+            ],
+            "k": [
+              9,
+              9
+            ],
+            "group": 64,
+            "chain": [
+              "Conv(9, 9)(g=64,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.depthwise_conv2d.19.0",
+            "next_ops": [
+              "Add(361)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.86.0",
+        "num_branches": 3,
+        "branches": [
+          {
+            "conv_idx": 375,
+            "w_shape": [
+              32,
+              32,
+              7,
+              7
+            ],
+            "k": [
+              7,
+              7
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(7, 7)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.57.0",
+            "next_ops": [
+              "Add(376)"
+            ]
+          },
+          {
+            "conv_idx": 378,
+            "w_shape": [
+              32,
+              32,
+              7,
+              1
+            ],
+            "k": [
+              7,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(7, 1)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.58.0",
+            "next_ops": [
+              "Add(379)"
+            ]
+          },
+          {
+            "conv_idx": 381,
+            "w_shape": [
+              32,
+              32,
+              1,
+              7
+            ],
+            "k": [
+              1,
+              7
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 7)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.59.0",
+            "next_ops": [
+              "Add(382)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.91.0",
+        "num_branches": 3,
+        "branches": [
+          {
+            "conv_idx": 388,
+            "w_shape": [
+              32,
+              32,
+              5,
+              5
+            ],
+            "k": [
+              5,
+              5
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(5, 5)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.60.0",
+            "next_ops": [
+              "Add(389)"
+            ]
+          },
+          {
+            "conv_idx": 391,
+            "w_shape": [
+              32,
+              32,
+              5,
+              1
+            ],
+            "k": [
+              5,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(5, 1)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.61.0",
+            "next_ops": [
+              "Add(392)"
+            ]
+          },
+          {
+            "conv_idx": 394,
+            "w_shape": [
+              32,
+              32,
+              1,
+              5
+            ],
+            "k": [
+              1,
+              5
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 5)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.62.0",
+            "next_ops": [
+              "Add(395)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.96.0",
+        "num_branches": 3,
+        "branches": [
+          {
+            "conv_idx": 401,
+            "w_shape": [
+              32,
+              32,
+              3,
+              3
+            ],
+            "k": [
+              3,
+              3
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(3, 3)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.63.0",
+            "next_ops": [
+              "Add(402)"
+            ]
+          },
+          {
+            "conv_idx": 404,
+            "w_shape": [
+              32,
+              32,
+              3,
+              1
+            ],
+            "k": [
+              3,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(3, 1)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.64.0",
+            "next_ops": [
+              "Add(405)"
+            ]
+          },
+          {
+            "conv_idx": 407,
+            "w_shape": [
+              32,
+              32,
+              1,
+              3
+            ],
+            "k": [
+              1,
+              3
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 3)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.65.0",
+            "next_ops": [
+              "Add(408)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.104.0",
+        "num_branches": 3,
+        "branches": [
+          {
+            "conv_idx": 424,
+            "w_shape": [
+              32,
+              32,
+              7,
+              7
+            ],
+            "k": [
+              7,
+              7
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(7, 7)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.68.0",
+            "next_ops": [
+              "Add(425)"
+            ]
+          },
+          {
+            "conv_idx": 427,
+            "w_shape": [
+              32,
+              32,
+              7,
+              1
+            ],
+            "k": [
+              7,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(7, 1)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.69.0",
+            "next_ops": [
+              "Add(428)"
+            ]
+          },
+          {
+            "conv_idx": 430,
+            "w_shape": [
+              32,
+              32,
+              1,
+              7
+            ],
+            "k": [
+              1,
+              7
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 7)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.70.0",
+            "next_ops": [
+              "Add(431)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.109.0",
+        "num_branches": 3,
+        "branches": [
+          {
+            "conv_idx": 437,
+            "w_shape": [
+              32,
+              32,
+              5,
+              5
+            ],
+            "k": [
+              5,
+              5
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(5, 5)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.71.0",
+            "next_ops": [
+              "Add(438)"
+            ]
+          },
+          {
+            "conv_idx": 440,
+            "w_shape": [
+              32,
+              32,
+              5,
+              1
+            ],
+            "k": [
+              5,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(5, 1)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.72.0",
+            "next_ops": [
+              "Add(441)"
+            ]
+          },
+          {
+            "conv_idx": 443,
+            "w_shape": [
+              32,
+              32,
+              1,
+              5
+            ],
+            "k": [
+              1,
+              5
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 5)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.73.0",
+            "next_ops": [
+              "Add(444)"
+            ]
+          }
+        ]
+      },
+      {
+        "shared_input": "p2o.pd_op.add.114.0",
+        "num_branches": 3,
+        "branches": [
+          {
+            "conv_idx": 450,
+            "w_shape": [
+              32,
+              32,
+              3,
+              3
+            ],
+            "k": [
+              3,
+              3
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(3, 3)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.74.0",
+            "next_ops": [
+              "Add(451)"
+            ]
+          },
+          {
+            "conv_idx": 453,
+            "w_shape": [
+              32,
+              32,
+              3,
+              1
+            ],
+            "k": [
+              3,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(3, 1)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.75.0",
+            "next_ops": [
+              "Add(454)"
+            ]
+          },
+          {
+            "conv_idx": 456,
+            "w_shape": [
+              32,
+              32,
+              1,
+              3
+            ],
+            "k": [
+              1,
+              3
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 3)(g=1,s=(1, 1))"
+            ],
+            "sink_tensor": "p2o.pd_op.conv2d.76.0",
+            "next_ops": [
+              "Add(457)"
+            ]
+          }
+        ]
+      }
+    ],
+    "asym_convs_sample": [
+      {
+        "idx": 4,
+        "w_shape": [
+          32,
+          64,
+          2,
+          2
+        ],
+        "k": [
+          2,
+          2
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Relu(3)",
+        "cons": [
+          [
+            5,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 8,
+        "w_shape": [
+          64,
+          32,
+          2,
+          2
+        ],
+        "k": [
+          2,
+          2
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Relu(7)",
+        "cons": [
+          [
+            9,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 315,
+        "w_shape": [
+          256,
+          1,
+          9,
+          9
+        ],
+        "k": [
+          9,
+          9
+        ],
+        "group": 256,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Conv(302)",
+        "cons": [
+          [
+            316,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 321,
+        "w_shape": [
+          256,
+          1,
+          9,
+          9
+        ],
+        "k": [
+          9,
+          9
+        ],
+        "group": 256,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(308)",
+        "cons": [
+          [
+            322,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 327,
+        "w_shape": [
+          256,
+          1,
+          9,
+          9
+        ],
+        "k": [
+          9,
+          9
+        ],
+        "group": 256,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(311)",
+        "cons": [
+          [
+            328,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 333,
+        "w_shape": [
+          256,
+          1,
+          9,
+          9
+        ],
+        "k": [
+          9,
+          9
+        ],
+        "group": 256,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(314)",
+        "cons": [
+          [
+            334,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 348,
+        "w_shape": [
+          64,
+          1,
+          9,
+          9
+        ],
+        "k": [
+          9,
+          9
+        ],
+        "group": 64,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(338)",
+        "cons": [
+          [
+            349,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 354,
+        "w_shape": [
+          64,
+          1,
+          9,
+          9
+        ],
+        "k": [
+          9,
+          9
+        ],
+        "group": 64,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(341)",
+        "cons": [
+          [
+            355,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 360,
+        "w_shape": [
+          64,
+          1,
+          9,
+          9
+        ],
+        "k": [
+          9,
+          9
+        ],
+        "group": 64,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(344)",
+        "cons": [
+          [
+            361,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 366,
+        "w_shape": [
+          64,
+          1,
+          9,
+          9
+        ],
+        "k": [
+          9,
+          9
+        ],
+        "group": 64,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(347)",
+        "cons": [
+          [
+            367,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 375,
+        "w_shape": [
+          32,
+          32,
+          7,
+          7
+        ],
+        "k": [
+          7,
+          7
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(374)",
+        "cons": [
+          [
+            376,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 378,
+        "w_shape": [
+          32,
+          32,
+          7,
+          1
+        ],
+        "k": [
+          7,
+          1
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(374)",
+        "cons": [
+          [
+            379,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 381,
+        "w_shape": [
+          32,
+          32,
+          1,
+          7
+        ],
+        "k": [
+          1,
+          7
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(374)",
+        "cons": [
+          [
+            382,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 388,
+        "w_shape": [
+          32,
+          32,
+          5,
+          5
+        ],
+        "k": [
+          5,
+          5
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(387)",
+        "cons": [
+          [
+            389,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 391,
+        "w_shape": [
+          32,
+          32,
+          5,
+          1
+        ],
+        "k": [
+          5,
+          1
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(387)",
+        "cons": [
+          [
+            392,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 394,
+        "w_shape": [
+          32,
+          32,
+          1,
+          5
+        ],
+        "k": [
+          1,
+          5
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(387)",
+        "cons": [
+          [
+            395,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 404,
+        "w_shape": [
+          32,
+          32,
+          3,
+          1
+        ],
+        "k": [
+          3,
+          1
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(400)",
+        "cons": [
+          [
+            405,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 407,
+        "w_shape": [
+          32,
+          32,
+          1,
+          3
+        ],
+        "k": [
+          1,
+          3
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(400)",
+        "cons": [
+          [
+            408,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 424,
+        "w_shape": [
+          32,
+          32,
+          7,
+          7
+        ],
+        "k": [
+          7,
+          7
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(423)",
+        "cons": [
+          [
+            425,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 427,
+        "w_shape": [
+          32,
+          32,
+          7,
+          1
+        ],
+        "k": [
+          7,
+          1
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(423)",
+        "cons": [
+          [
+            428,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 430,
+        "w_shape": [
+          32,
+          32,
+          1,
+          7
+        ],
+        "k": [
+          1,
+          7
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(423)",
+        "cons": [
+          [
+            431,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 437,
+        "w_shape": [
+          32,
+          32,
+          5,
+          5
+        ],
+        "k": [
+          5,
+          5
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(436)",
+        "cons": [
+          [
+            438,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 440,
+        "w_shape": [
+          32,
+          32,
+          5,
+          1
+        ],
+        "k": [
+          5,
+          1
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(436)",
+        "cons": [
+          [
+            441,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 443,
+        "w_shape": [
+          32,
+          32,
+          1,
+          5
+        ],
+        "k": [
+          1,
+          5
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Identity(436)",
+        "cons": [
+          [
+            444,
+            "Add"
+          ]
+        ]
+      }
+    ],
+    "tail_nodes": [
+      {
+        "op": "Identity",
+        "name": "Identity.311",
+        "init_shapes": []
+      },
+      {
+        "op": "ConvTranspose",
+        "name": "ConvTranspose.0",
+        "init_shapes": [
+          [
+            64,
+            64,
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "op": "Identity",
+        "name": "Identity.313",
+        "init_shapes": []
+      },
+      {
+        "op": "Add",
+        "name": "Add.344",
+        "init_shapes": [
+          [
+            1,
+            64,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "Identity",
+        "name": "Identity.315",
+        "init_shapes": []
+      },
+      {
+        "op": "Relu",
+        "name": "Relu.15",
+        "init_shapes": []
+      },
+      {
+        "op": "Identity",
+        "name": "Identity.316",
+        "init_shapes": []
+      },
+      {
+        "op": "ConvTranspose",
+        "name": "ConvTranspose.2",
+        "init_shapes": [
+          [
+            64,
+            1,
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "op": "Identity",
+        "name": "Identity.318",
+        "init_shapes": []
+      },
+      {
+        "op": "Add",
+        "name": "Add.346",
+        "init_shapes": [
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "Identity",
+        "name": "Identity.320",
+        "init_shapes": []
+      },
+      {
+        "op": "Sigmoid",
+        "name": "Sigmoid.0",
+        "init_shapes": []
+      }
+    ]
+  },
+  "PP-OCRv6_rec_medium.onnx": {
+    "file": "PP-OCRv6_rec_medium.onnx",
+    "ir_version": 10,
+    "opset": [
+      11
+    ],
+    "num_nodes": 507,
+    "op_counts": {
+      "Identity": 143,
+      "Add": 111,
+      "Conv": 62,
+      "Mul": 46,
+      "Div": 19,
+      "ReduceMean": 16,
+      "Erf": 14,
+      "MatMul": 13,
+      "Relu": 11,
+      "Transpose": 9,
+      "Slice": 8,
+      "Squeeze": 8,
+      "Reshape": 7,
+      "HardSigmoid": 6,
+      "Sigmoid": 5,
+      "Sub": 5,
+      "Pow": 5,
+      "Sqrt": 5,
+      "Concat": 3,
+      "BatchNormalization": 3,
+      "Softmax": 3,
+      "Shape": 2,
+      "MaxPool": 1,
+      "AveragePool": 1,
+      "Unsqueeze": 1
+    },
+    "num_convs": 62,
+    "num_parallel_conv_fanouts": 1,
+    "parallel_groups_sample": [
+      {
+        "shared_input": "p2o.pd_op.pool2d.1.0",
+        "num_branches": 2,
+        "branches": [
+          {
+            "conv_idx": 332,
+            "w_shape": [
+              192,
+              768,
+              1,
+              1
+            ],
+            "k": [
+              1,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 1)(g=1,s=(1, 1))",
+              "BatchNormalization"
+            ],
+            "sink_tensor": "p2o.pd_op.batch_norm_.0.0",
+            "next_ops": [
+              "Sigmoid(334)",
+              "Mul(335)"
+            ]
+          },
+          {
+            "conv_idx": 336,
+            "w_shape": [
+              192,
+              768,
+              1,
+              1
+            ],
+            "k": [
+              1,
+              1
+            ],
+            "group": 1,
+            "chain": [
+              "Conv(1, 1)(g=1,s=(1, 1))",
+              "BatchNormalization"
+            ],
+            "sink_tensor": "p2o.pd_op.batch_norm_.1.0",
+            "next_ops": [
+              "Sigmoid(338)",
+              "Mul(339)"
+            ]
+          }
+        ]
+      }
+    ],
+    "asym_convs_sample": [
+      {
+        "idx": 4,
+        "w_shape": [
+          32,
+          64,
+          2,
+          2
+        ],
+        "k": [
+          2,
+          2
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Relu(3)",
+        "cons": [
+          [
+            5,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 8,
+        "w_shape": [
+          64,
+          32,
+          2,
+          2
+        ],
+        "k": [
+          2,
+          2
+        ],
+        "group": 1,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Relu(7)",
+        "cons": [
+          [
+            9,
+            "Add"
+          ]
+        ]
+      },
+      {
+        "idx": 340,
+        "w_shape": [
+          192,
+          1,
+          1,
+          7
+        ],
+        "k": [
+          1,
+          7
+        ],
+        "group": 192,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Mul(339)",
+        "cons": [
+          [
+            341,
+            "BatchNormalization"
+          ]
+        ]
+      }
+    ],
+    "tail_nodes": [
+      {
+        "op": "Identity",
+        "name": "Identity.220",
+        "init_shapes": []
+      },
+      {
+        "op": "Identity",
+        "name": "Identity.221",
+        "init_shapes": []
+      },
+      {
+        "op": "Reshape",
+        "name": "Reshape.78",
+        "init_shapes": []
+      },
+      {
+        "op": "Transpose",
+        "name": "Transpose.7",
+        "init_shapes": []
+      },
+      {
+        "op": "Add",
+        "name": "Add.218",
+        "init_shapes": []
+      },
+      {
+        "op": "Identity",
+        "name": "Identity.222",
+        "init_shapes": []
+      },
+      {
+        "op": "Squeeze",
+        "name": "Squeeze.7",
+        "init_shapes": []
+      },
+      {
+        "op": "Transpose",
+        "name": "Transpose.8",
+        "init_shapes": []
+      },
+      {
+        "op": "MatMul",
+        "name": "MatMul.12",
+        "init_shapes": [
+          [
+            192,
+            18710
+          ]
+        ]
+      },
+      {
+        "op": "Add",
+        "name": "Add.220",
+        "init_shapes": [
+          [
+            18710
+          ]
+        ]
+      },
+      {
+        "op": "Identity",
+        "name": "Identity.223",
+        "init_shapes": []
+      },
+      {
+        "op": "Softmax",
+        "name": "Softmax.2",
+        "init_shapes": []
+      }
+    ]
+  },
+  "ch_PP-LCNet_x1_0_textline_ori_cls_server.onnx": {
+    "file": "ch_PP-LCNet_x1_0_textline_ori_cls_server.onnx",
+    "ir_version": 10,
+    "opset": [
+      9
+    ],
+    "num_nodes": 143,
+    "op_counts": {
+      "Conv": 32,
+      "Mul": 31,
+      "HardSigmoid": 30,
+      "BatchNormalization": 27,
+      "Identity": 7,
+      "Add": 5,
+      "GlobalAveragePool": 3,
+      "Relu": 2,
+      "Shape": 1,
+      "Slice": 1,
+      "Concat": 1,
+      "Reshape": 1,
+      "MatMul": 1,
+      "Softmax": 1
+    },
+    "num_convs": 32,
+    "num_parallel_conv_fanouts": 0,
+    "parallel_groups_sample": [],
+    "asym_convs_sample": [
+      {
+        "idx": 52,
+        "w_shape": [
+          256,
+          1,
+          5,
+          5
+        ],
+        "k": [
+          5,
+          5
+        ],
+        "group": 256,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Mul(51)",
+        "cons": [
+          [
+            53,
+            "BatchNormalization"
+          ]
+        ]
+      },
+      {
+        "idx": 60,
+        "w_shape": [
+          256,
+          1,
+          5,
+          5
+        ],
+        "k": [
+          5,
+          5
+        ],
+        "group": 256,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Mul(59)",
+        "cons": [
+          [
+            61,
+            "BatchNormalization"
+          ]
+        ]
+      },
+      {
+        "idx": 68,
+        "w_shape": [
+          256,
+          1,
+          5,
+          5
+        ],
+        "k": [
+          5,
+          5
+        ],
+        "group": 256,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Mul(67)",
+        "cons": [
+          [
+            69,
+            "BatchNormalization"
+          ]
+        ]
+      },
+      {
+        "idx": 76,
+        "w_shape": [
+          256,
+          1,
+          5,
+          5
+        ],
+        "k": [
+          5,
+          5
+        ],
+        "group": 256,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Mul(75)",
+        "cons": [
+          [
+            77,
+            "BatchNormalization"
+          ]
+        ]
+      },
+      {
+        "idx": 84,
+        "w_shape": [
+          256,
+          1,
+          5,
+          5
+        ],
+        "k": [
+          5,
+          5
+        ],
+        "group": 256,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Mul(83)",
+        "cons": [
+          [
+            85,
+            "BatchNormalization"
+          ]
+        ]
+      },
+      {
+        "idx": 92,
+        "w_shape": [
+          256,
+          1,
+          5,
+          5
+        ],
+        "k": [
+          5,
+          5
+        ],
+        "group": 256,
+        "strides": [
+          2,
+          1
+        ],
+        "prod": "Mul(91)",
+        "cons": [
+          [
+            93,
+            "BatchNormalization"
+          ]
+        ]
+      },
+      {
+        "idx": 111,
+        "w_shape": [
+          512,
+          1,
+          5,
+          5
+        ],
+        "k": [
+          5,
+          5
+        ],
+        "group": 512,
+        "strides": [
+          1,
+          1
+        ],
+        "prod": "Mul(110)",
+        "cons": [
+          [
+            112,
+            "BatchNormalization"
+          ]
+        ]
+      }
+    ],
+    "tail_nodes": [
+      {
+        "op": "Conv",
+        "name": "Conv.31",
+        "init_shapes": [
+          [
+            1280,
+            512,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "op": "HardSigmoid",
+        "name": "HardSigmoid.56",
+        "init_shapes": []
+      },
+      {
+        "op": "Mul",
+        "name": "Mul.31",
+        "init_shapes": []
+      },
+      {
+        "op": "Mul",
+        "name": "Mul.32",
+        "init_shapes": [
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "op": "Shape",
+        "name": "Shape.0",
+        "init_shapes": []
+      },
+      {
+        "op": "Slice",
+        "name": "Slice.0",
+        "init_shapes": []
+      },
+      {
+        "op": "Concat",
+        "name": "Concat.0",
+        "init_shapes": [
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "op": "Reshape",
+        "name": "Reshape.4",
+        "init_shapes": []
+      },
+      {
+        "op": "MatMul",
+        "name": "MatMul.0",
+        "init_shapes": [
+          [
+            1280,
+            2
+          ]
+        ]
+      },
+      {
+        "op": "Add",
+        "name": "Add.8",
+        "init_shapes": [
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "op": "Identity",
+        "name": "Identity.10",
+        "init_shapes": []
+      },
+      {
+        "op": "Softmax",
+        "name": "Softmax.0",
+        "init_shapes": []
+      }
+    ]
+  }
+}

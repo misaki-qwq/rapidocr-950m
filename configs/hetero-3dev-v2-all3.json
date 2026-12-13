@@ -1,0 +1,33 @@
+{
+  "name": "hetero-3dev-v2-all3",
+  "regime": "L1",
+  "runner": "rapidocr_950m.runners:build_runner",
+  "runner_cfg": {
+    "kind": "hetero",
+    "use_igpu_rec": true,
+    "use_igpu_cls": true,
+    "use_cpu_rec": true,
+    "igpu_rec_share": 0.16,
+    "cpu_rec_share": 0.14,
+    "igpu_batch_num": 6,
+    "cpu_batch_num": 6,
+    "dgpu_cfg": {
+      "use_cuda_graphs": false,
+      "use_gpu_u8_preproc": true,
+      "use_cpp_postproc": false,
+      "rec_tight_buckets": false,
+      "rec_batch_num": 6,
+      "cls_batch_num": 16,
+      "cls_zero_copy": true
+    }
+  },
+  "dataset_manifest": "dataset/manifest.json",
+  "golden_path": "bench/golden_fp32.json",
+  "require_ac": true,
+  "vram_cap_mib": 1750,
+  "ram_cap_gib": 6.0,
+  "temp_cap_c": 82,
+  "warmup_reps": 1,
+  "reps": 3,
+  "stream_workers": 2
+}

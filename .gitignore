@@ -1,0 +1,27 @@
+# RapidOCR-950M workspace ignores
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.cache/
+.venv/
+build/
+dist/
+runs-*.log
+*.log
+*.dll
+*.lib
+*.exp
+*.obj
+*.pdb
+*.exe
+*.bin
+*.onnx
+*.r950m
+*.r950m.bin
+*.r950m.json
+*.ptx
+*.cubin
+*.build.bat
+src/rapidocr_cuda_sm50/assets/

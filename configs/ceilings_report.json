@@ -1,0 +1,223 @@
+{
+  "hardware": {
+    "gtx950m": {
+      "peak_gflops": 1104.1,
+      "mfu": 0.72,
+      "vram_bw_gbs": 29.71,
+      "pcie_bw_gbs": 10.69,
+      "launch_us": 3.8,
+      "graph_launch_us": 1.64
+    },
+    "hd530": {
+      "peak_gflops": 168.5,
+      "mfu": 0.75,
+      "vram_bw_gbs": 24.0,
+      "pcie_bw_gbs": 24.0,
+      "launch_us": 20.0
+    },
+    "i5_6300hq": {
+      "peak_gflops": 151.3,
+      "mfu": 0.75,
+      "vram_bw_gbs": 22.0,
+      "pcie_bw_gbs": 22.0,
+      "launch_us": 5.0
+    }
+  },
+  "regimes": {
+    "L0_unfused_fp32": {
+      "Tier_S": {
+        "det": {
+          "total_ms": 191.51,
+          "compute_ms": 81.77,
+          "bandwidth_ms": 190.58,
+          "pcie_ms": 0.25,
+          "launch_ms": 0.68,
+          "bound": "bandwidth"
+        },
+        "rec": {
+          "total_ms": 110.21,
+          "compute_ms": 106.92,
+          "bandwidth_ms": 90.09,
+          "pcie_ms": 2.71,
+          "launch_ms": 0.57,
+          "bound": "compute"
+        },
+        "post_ms": 12.0,
+        "single_page_floor_ms": 313.72,
+        "stream_ceiling_pages_s": 3.19
+      },
+      "Tier_M": {
+        "det": {
+          "total_ms": 457.77,
+          "compute_ms": 188.69,
+          "bandwidth_ms": 456.48,
+          "pcie_ms": 0.61,
+          "launch_ms": 0.68,
+          "bound": "bandwidth"
+        },
+        "rec": {
+          "total_ms": 540.61,
+          "compute_ms": 528.33,
+          "bandwidth_ms": 433.41,
+          "pcie_ms": 11.13,
+          "launch_ms": 1.14,
+          "bound": "compute"
+        },
+        "post_ms": 25.0,
+        "single_page_floor_ms": 1023.38,
+        "stream_ceiling_pages_s": 0.98
+      },
+      "Tier_L": {
+        "det": {
+          "total_ms": 1023.89,
+          "compute_ms": 396.88,
+          "bandwidth_ms": 1021.95,
+          "pcie_ms": 1.26,
+          "launch_ms": 0.68,
+          "bound": "bandwidth"
+        },
+        "rec": {
+          "total_ms": 1863.53,
+          "compute_ms": 1824.01,
+          "bandwidth_ms": 1416.24,
+          "pcie_ms": 36.67,
+          "launch_ms": 2.85,
+          "bound": "compute"
+        },
+        "post_ms": 55.0,
+        "single_page_floor_ms": 2942.42,
+        "stream_ceiling_pages_s": 0.34
+      }
+    },
+    "L0_fused_cuda_graph": {
+      "Tier_S": {
+        "det": {
+          "total_ms": 82.31,
+          "compute_ms": 81.77,
+          "bandwidth_ms": 43.97,
+          "pcie_ms": 0.25,
+          "launch_ms": 0.3,
+          "bound": "compute"
+        },
+        "rec": {
+          "total_ms": 66.63,
+          "compute_ms": 66.29,
+          "bandwidth_ms": 14.63,
+          "pcie_ms": 0.09,
+          "launch_ms": 0.25,
+          "bound": "compute"
+        },
+        "post_ms": 2.0,
+        "single_page_floor_ms": 150.94,
+        "stream_ceiling_pages_s": 6.63
+      },
+      "Tier_M": {
+        "det": {
+          "total_ms": 189.59,
+          "compute_ms": 188.69,
+          "bandwidth_ms": 103.06,
+          "pcie_ms": 0.61,
+          "launch_ms": 0.3,
+          "bound": "compute"
+        },
+        "rec": {
+          "total_ms": 328.43,
+          "compute_ms": 327.57,
+          "bandwidth_ms": 61.93,
+          "pcie_ms": 0.38,
+          "launch_ms": 0.49,
+          "bound": "compute"
+        },
+        "post_ms": 4.0,
+        "single_page_floor_ms": 522.02,
+        "stream_ceiling_pages_s": 1.92
+      },
+      "Tier_L": {
+        "det": {
+          "total_ms": 398.44,
+          "compute_ms": 396.88,
+          "bandwidth_ms": 228.72,
+          "pcie_ms": 1.26,
+          "launch_ms": 0.3,
+          "bound": "compute"
+        },
+        "rec": {
+          "total_ms": 1133.24,
+          "compute_ms": 1130.89,
+          "bandwidth_ms": 197.35,
+          "pcie_ms": 1.12,
+          "launch_ms": 1.23,
+          "bound": "compute"
+        },
+        "post_ms": 9.0,
+        "single_page_floor_ms": 1540.68,
+        "stream_ceiling_pages_s": 0.65
+      }
+    },
+    "L1_fp16_storage_3dev": {
+      "Tier_S": {
+        "det": {
+          "total_ms": 82.31,
+          "compute_ms": 81.77,
+          "bandwidth_ms": 19.89,
+          "pcie_ms": 0.25,
+          "launch_ms": 0.3,
+          "bound": "compute"
+        },
+        "rec": {
+          "total_ms": 66.63,
+          "compute_ms": 66.29,
+          "bandwidth_ms": 6.71,
+          "pcie_ms": 0.09,
+          "launch_ms": 0.25,
+          "bound": "compute"
+        },
+        "post_ms": 2.0,
+        "single_page_floor_ms": 144.53,
+        "stream_ceiling_pages_s": 8.77
+      },
+      "Tier_M": {
+        "det": {
+          "total_ms": 189.59,
+          "compute_ms": 188.69,
+          "bandwidth_ms": 46.48,
+          "pcie_ms": 0.61,
+          "launch_ms": 0.3,
+          "bound": "compute"
+        },
+        "rec": {
+          "total_ms": 328.43,
+          "compute_ms": 327.57,
+          "bandwidth_ms": 28.0,
+          "pcie_ms": 0.38,
+          "launch_ms": 0.49,
+          "bound": "compute"
+        },
+        "post_ms": 4.0,
+        "single_page_floor_ms": 490.42,
+        "stream_ceiling_pages_s": 2.52
+      },
+      "Tier_L": {
+        "det": {
+          "total_ms": 398.44,
+          "compute_ms": 396.88,
+          "bandwidth_ms": 103.03,
+          "pcie_ms": 1.26,
+          "launch_ms": 0.3,
+          "bound": "compute"
+        },
+        "rec": {
+          "total_ms": 1133.24,
+          "compute_ms": 1130.89,
+          "bandwidth_ms": 88.93,
+          "pcie_ms": 1.12,
+          "launch_ms": 1.23,
+          "bound": "compute"
+        },
+        "post_ms": 9.0,
+        "single_page_floor_ms": 1431.64,
+        "stream_ceiling_pages_s": 0.85
+      }
+    }
+  }
+}

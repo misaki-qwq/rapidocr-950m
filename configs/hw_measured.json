@@ -1,0 +1,171 @@
+{
+  "raw_cuda_probe": {
+    "device_name": "NVIDIA GeForce GTX 950M",
+    "compute_cap": "5.0",
+    "sm_count": 5,
+    "smem_per_sm_kb": 64,
+    "regs_per_sm": 65536,
+    "bus_width_bits": 128,
+    "d2d_fp32_gbs": 29.71,
+    "d2d_fp16_raw_gbs": 29.82,
+    "fp16_storage_elem_speedup": 2.01,
+    "pcie_h2d_pageable_gbs": 3.54,
+    "pcie_d2h_pageable_gbs": 3.49,
+    "pcie_h2d_pinned_gbs": 10.69,
+    "pcie_d2h_pinned_gbs": 11.17,
+    "launch_eager_us": 3.8,
+    "launch_graph_us": 1.64,
+    "cudnn_probe": "cudnnCreate_rc=0",
+    "gemm": {
+      "gemm_1024": {
+        "M": 1024,
+        "N": 1024,
+        "K": 1024,
+        "cublas_ms": 2.326,
+        "cublas_gflops": 923.3,
+        "cublas_err": null,
+        "custom_sm50_ms": 5.342,
+        "custom_sm50_gflops": 402.0
+      },
+      "gemm_2048": {
+        "M": 2048,
+        "N": 2048,
+        "K": 2048,
+        "cublas_ms": 15.836,
+        "cublas_gflops": 1084.9,
+        "cublas_err": null,
+        "custom_sm50_ms": 37.798,
+        "custom_sm50_gflops": 454.5
+      },
+      "ocr_1x1_conv": {
+        "M": 4096,
+        "N": 512,
+        "K": 512,
+        "cublas_ms": 1.945,
+        "cublas_gflops": 1104.1,
+        "cublas_err": null,
+        "custom_sm50_ms": 4.645,
+        "custom_sm50_gflops": 462.3
+      },
+      "ocr_vocab_18710": {
+        "M": 768,
+        "N": 18710,
+        "K": 384,
+        "cublas_ms": 11.07,
+        "cublas_gflops": 996.9,
+        "cublas_err": null,
+        "custom_sm50_ms": 25.407,
+        "custom_sm50_gflops": 434.4
+      }
+    }
+  },
+  "raw_openvino_probe": {
+    "GPU.0_f16": {
+      "shape": [
+        4096,
+        512,
+        512
+      ],
+      "median_ms": 12.75,
+      "gflops": 168.5
+    },
+    "CPU_f32": {
+      "shape": [
+        4096,
+        512,
+        512
+      ],
+      "median_ms": 14.2,
+      "gflops": 151.3
+    }
+  },
+  "devices": {
+    "gtx950m": {
+      "peak_gflops": 1104.1,
+      "mfu": 0.72,
+      "vram_bw_gbs": 29.71,
+      "pcie_bw_gbs": 10.69,
+      "launch_us": 3.8,
+      "graph_launch_us": 1.64
+    },
+    "hd530": {
+      "peak_gflops": 168.5,
+      "mfu": 0.75,
+      "vram_bw_gbs": 24.0,
+      "pcie_bw_gbs": 24.0,
+      "launch_us": 20.0
+    },
+    "i5_6300hq": {
+      "peak_gflops": 151.3,
+      "mfu": 0.75,
+      "vram_bw_gbs": 22.0,
+      "pcie_bw_gbs": 22.0,
+      "launch_us": 5.0
+    }
+  },
+  "scenarios": {
+    "Tier_S": {
+      "det": {
+        "flops_g": 65.0,
+        "weight_mb": 62.0,
+        "act_rw_mb": 5600.0,
+        "h2d_mb": 1.2,
+        "d2h_mb": 1.5,
+        "n_launches": 180
+      },
+      "rec": {
+        "flops_g": 85.0,
+        "weight_mb": 76.5,
+        "act_rw_mb": 2600.0,
+        "h2d_mb": 1.0,
+        "d2h_mb": 28.0,
+        "n_launches": 150
+      },
+      "postproc_py_ms": 12.0,
+      "postproc_cpp_ms": 2.0,
+      "cls_flops_g": 0.3
+    },
+    "Tier_M": {
+      "det": {
+        "flops_g": 150.0,
+        "weight_mb": 62.0,
+        "act_rw_mb": 13500.0,
+        "h2d_mb": 3.0,
+        "d2h_mb": 3.5,
+        "n_launches": 180
+      },
+      "rec": {
+        "flops_g": 420.0,
+        "weight_mb": 76.5,
+        "act_rw_mb": 12800.0,
+        "h2d_mb": 4.0,
+        "d2h_mb": 115.0,
+        "n_launches": 300
+      },
+      "postproc_py_ms": 25.0,
+      "postproc_cpp_ms": 4.0,
+      "cls_flops_g": 0.8
+    },
+    "Tier_L": {
+      "det": {
+        "flops_g": 315.5,
+        "weight_mb": 62.0,
+        "act_rw_mb": 30300.0,
+        "h2d_mb": 6.0,
+        "d2h_mb": 7.5,
+        "n_launches": 180
+      },
+      "rec": {
+        "flops_g": 1450.0,
+        "weight_mb": 76.5,
+        "act_rw_mb": 42000.0,
+        "h2d_mb": 12.0,
+        "d2h_mb": 380.0,
+        "n_launches": 750
+      },
+      "postproc_py_ms": 55.0,
+      "postproc_cpp_ms": 9.0,
+      "cls_flops_g": 2.5
+    }
+  }
+}

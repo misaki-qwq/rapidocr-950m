@@ -1,0 +1,22 @@
+{
+  "name": "ov-igpu-hd530-fp16",
+  "regime": "L1",
+  "runner": "rapidocr_950m.runners:build_runner",
+  "runner_cfg": {
+    "kind": "ov_igpu",
+    "device": "GPU.0",
+    "precision_hint": "f16",
+    "rec_batch_num": 6,
+    "cls_batch_num": 16,
+    "rec_tight_buckets": false
+  },
+  "dataset_manifest": "dataset/manifest.json",
+  "golden_path": "bench/golden_fp32.json",
+  "require_ac": true,
+  "vram_cap_mib": 1750,
+  "ram_cap_gib": 6.0,
+  "temp_cap_c": 82,
+  "warmup_reps": 1,
+  "reps": 3,
+  "stream_workers": 1
+}
