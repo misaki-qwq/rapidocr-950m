@@ -2,7 +2,7 @@
 """Hardware micro-benchmark probe for GTX 950M (sm_50 via NVRTC+ptxas+CUDA Driver+cuBLAS+cuDNN),
 Intel HD Graphics 530 (OpenVINO GPU.0 FP16), and Intel Core i5-6300HQ (OpenVINO CPU FP32).
 
-Produces configs/hw_measured.json and feeds scripts/ceiling.py to build THEORY.md.
+Produces configs/hw_measured.json to support Roofline modeling in docs/THEORY.md.
 """
 import ctypes
 import json

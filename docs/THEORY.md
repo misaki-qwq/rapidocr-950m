@@ -24,7 +24,7 @@ Generated from direct hardware micro-benchmarks (`bench/hw_probe.py`) and ONNX c
 
 ---
 
-## 3. Roofline Ceilings (`scripts/ceiling.py` Output)
+## 3. Roofline Ceilings
 
 Computed using measured GTX 950M `1,104.1 GFLOP/s` (MFU=0.72 -> `795 GFLOP/s` eff), `29.7 GB/s` DDR3, `10.7 GB/s` pinned PCIe, HD 530 `168.5 GFLOP/s` FP16, and i5-6300HQ `151.3 GFLOP/s` FP32:
 

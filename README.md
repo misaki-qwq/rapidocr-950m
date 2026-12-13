@@ -62,16 +62,16 @@ rapidocr-950m/
 │   ├── cpp_postproc/postproc.cpp   # Experimental C++ DB post-processor
 │   └── probe/hw_probe.cu           # Hardware Roofline microbenchmark probe
 ├── src/
-│   ├── rapidocr_950m/
+│   ├── rapidocr_950m/              # Dev, offline compiler, graph optimizer, benchmarks & HTTP server
 │   │   ├── paths.py                # Centralized env-configurable paths (zero hardcoded paths)
 │   │   ├── graph_opt.py            # Lossless ONNX graph fusion (Conv+BN, RepLK)
 │   │   ├── compiler.py             # Offline ONNX -> .r950m.{json,bin} compiler
 │   │   ├── ir_optimize.py          # IR compaction & bimodal dead-neuron folding
 │   │   ├── native_runner.py        # Low-level ctypes driver & end-to-end pipeline runner
-│   │   ├── rapidocr_session.py     # RapidOCR InferSession adapter
+│   │   ├── rapidocr_session.py     # Dev-mode RapidOCR InferSession adapter
 │   │   ├── server.py               # Optional local warm HTTP server
 │   │   └── ...                     # Calibration/research modules (asvd, hetero, ov_igpu)
-│   └── rapidocr_cuda_sm50/         # Standalone zero-patch auto-hook production package
+│   └── rapidocr_cuda_sm50/         # Standalone zero-patch auto-hook production plugin (zero dev deps)
 │       ├── __init__.py
 │       ├── _autohook.py            # Stdlib-only MetaPathFinder auto-hook
 │       ├── engine.py               # Self-contained assets/bin + assets/models driver
@@ -79,12 +79,15 @@ rapidocr-950m/
 ├── scripts/
 │   └── install_standalone.py       # Packages rapidocr_cuda_sm50 into any Python's site-packages
 ├── bench/                          # Synthetic 12-page dataset builder, golden generator, profiler
-├── configs/                        # Versioned benchmark configurations & measured Roofline JSONs
+├── configs/                        # Canonical baseline/best configs + Roofline JSONs
+│   └── experiments/                # Archived hill-climbing experiment configs
 ├── tests/                          # Parity, edge-case, and 100-page soak tests
-└── docs/
-    ├── PLAN.md                     # Full optimization log and milestone audit
-    ├── THEORY.md                   # Roofline model and bottleneck analysis
-    └── ledger.jsonl                # Append-only experiment ledger
+├── docs/
+│   ├── PLAN.md                     # Full optimization log and milestone audit
+│   ├── THEORY.md                   # Roofline model and bottleneck analysis
+│   └── ledger.jsonl                # Append-only experiment ledger
+├── LICENSE                         # Apache License 2.0
+└── NOTICE                          # Upstream licensing & attribution notices
 ```
 
 ---
@@ -118,11 +121,18 @@ $env:RAPIDOCR_950M_CACHE_DIR = "$PWD\.cache"
 .venv\Scripts\python.exe native\cuda_sm50\build_native.py
 ```
 
-### 3. Optimize & Compile Flagship Models
+### 3. Download Upstream ONNX Models, Optimize & Compile
+First fetch the official Apache-2.0 `PP-OCRv6_medium` + `PP-OCRv5 cls_server` ONNX models via RapidOCR (no model weights are committed to this repository), then run offline fusion and compilation:
+
 ```powershell
+# Download upstream ONNX models into RapidOCR's local models cache
+.venv\Scripts\python.exe -c "import numpy as np; from rapidocr import RapidOCR, ModelType, OCRVersion; RapidOCR(params={'Det.ocr_version': OCRVersion.PPOCRV6, 'Det.model_type': ModelType.MEDIUM, 'Cls.ocr_version': OCRVersion.PPOCRV5, 'Cls.model_type': ModelType.SERVER, 'Rec.ocr_version': OCRVersion.PPOCRV6, 'Rec.model_type': ModelType.MEDIUM})(np.full((64, 64, 3), 255, dtype=np.uint8))"
+
+# Lossless ONNX graph fusion + offline IR compilation + dead-channel compaction
 .venv\Scripts\python.exe -m rapidocr_950m.graph_opt
 .venv\Scripts\python.exe -m rapidocr_950m.compiler
-.venv\Scripts\python.exe -m rapidocr_950m.ir_optimize
+.venv\Scripts\python.exe -m rapidocr_950m.ir_optimize --mode exact     # L0 default (l0_compact)
+.venv\Scripts\python.exe -m rapidocr_950m.ir_optimize --mode bimodal   # Optional L1 (bimodal)
 ```
 
 ### 4. Run Parity & Edge-Case Tests
@@ -153,6 +163,25 @@ python your_script.py
 
 ---
 
+## Documentation
+
+- [Optimization Experiment Log (`docs/PLAN.md`)](docs/PLAN.md)
+- [Hardware Roofline & Graph Audit (`docs/THEORY.md`)](docs/THEORY.md)
+- [Experiment Ledger (`docs/ledger.jsonl`)](docs/ledger.jsonl)
+
+---
+
+## Third-Party Licenses & Acknowledgments
+
+This repository contains **only original source code, configs, and documentation** — no upstream RapidOCR source code, PaddleOCR model weights, or NVIDIA binaries are vendored or redistributed here.
+
+- **[RapidOCR](https://github.com/RapidAI/RapidOCR)** (`Apache-2.0`): Runtime OCR pipeline and `InferSession` interface.
+- **[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)** (`Apache-2.0`): Upstream `PP-OCRv6_medium` and `PP-OCRv5` orientation models downloaded locally by RapidOCR. Per Apache-2.0 Section 4 and RapidOCR's `MODEL_LICENSES.md`, if you redistribute locally compiled `.r950m` artifacts derived from PaddleOCR weights, you must preserve the Apache-2.0 license, upstream copyright notices, and modification notices.
+- **NVIDIA CUDA / cuBLAS 12** (Proprietary NVIDIA CUDA EULA): Not bundled in this repository; users install `nvidia-cublas-cu12` / CUDA wheels locally under NVIDIA's license terms.
+- **[sybil-solutions/inference-optimisation-skill](https://github.com/sybil-solutions/inference-optimisation-skill)**: Inspired the Roofline-first ceiling model, serialized A/B verification gates, and `PLAN.md` + `ledger.jsonl` discipline.
+
+---
+
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

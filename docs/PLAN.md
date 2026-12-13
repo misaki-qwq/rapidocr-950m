@@ -22,7 +22,7 @@
 - **Change:** Built standalone zero-spill 22-kernel `sm_50` cubin (`NVRTC + ptxas -arch=sm_50 -O3`) + VS 2022 `rapidocr_cuda_sm50.dll` (`cuBLAS 12.9`, exact liveness VRAM arena, 32 MiB row-tiled `im2col`, fused online-softmax `18,710`-vocab ArgMax). Fixed arena double-free on self-residual (`rec` op #82), CUDA graph cold-capture `d_in` clobbering, and 1.83 GB Tier-L `im2col` WDDM overflow (`1,829 -> 742 MB`, speeding `Rec_Batch12_W320` from `485.6 -> 223.8 ms`).
 - **Parity Tests:** `det max_diff = 1.33e-07`, `cls max_diff = 5.96e-07`, `rec argmax_agree = 100.0000% (max_prob_diff = 2.76e-05)`, 5/5 unit & 4K edge tests PASS.
 - **Metrics (6 reps + stream):** `panel_total_ms = 35,225.72 ms` (`0.341 pg/s`, `8.12 lines/s`, stream `0.343 pg/s`, `startup = 2.46 s`), stages `det=14,199 ms / cls=982 ms / rec=19,910 ms`, tiers `S=743 / M=2,166 / L=7,231 / Edge=1,036 ms`.
-- **Gates:** `CER Δ = 0.0000%`, `Box Hmean = 1.000`, `286/286` lines, `180° Cls = 100%`, `Peak VRAM = 1,414 MiB` (`<= 1,750`), `RAM = 0.47 GiB`, `C: = 10.01 GB`, `flags = []`.
+- **Gates:** `CER Δ = 0.0000%`, `Box Hmean = 1.000`, `286/286` lines, `180° Cls = 100%`, `Peak VRAM = 1,414 MiB` (`<= 1,750`), `RAM = 0.47 GiB`, `disk headroom OK`, `flags = []`.
 - **Verdict:** **ACCEPTED -> `best-config.json`** (**3.09x** faster than OpenVINO-CPU, **6.3x** faster startup).
 
 ### [2026-12-13 22:37] Baseline — Stock RapidOCR OpenVINO CPU (`baseline-ov-cpu`, L0)
@@ -36,7 +36,7 @@
 - **Verdict:** **LOCKED REFERENCE BASELINE (Stock ONNXRuntime CPU, full 12-page panel)**
 
 ### [2026-12-13 23:11] Wave 2.1 — Tight Coarse Rec Buckets `[96..2048]` + Batch 12 (`native-cuda-v2-buckets`, L0)
-- **Interleaved A/B (`queue.ps1`):** `ctl-a = 34,924.9 ms` (`CER = 0.0`) → `cand = 35,372.3 ms` (`CER = 0.0011`, **`CER_GATE_FAIL`**) → `ctl-b = 35,253.7 ms` (`CER = 0.0`).
+- **Interleaved A/B (interleaved harness):** `ctl-a = 34,924.9 ms` (`CER = 0.0`) → `cand = 35,372.3 ms` (`CER = 0.0011`, **`CER_GATE_FAIL`**) → `ctl-b = 35,253.7 ms` (`CER = 0.0`).
 - **Root Cause:** (1) `PP-OCRv6_rec_medium` expects a `>= 320 px` minimum width; shrinking short lines to `96/160/224` shifted edge receptive fields (`CER = 0.11% > 0.05%` L0 gate). (2) Coarse buckets `[320, 448, 640, 896, 1280, ...]` over-padded intermediate widths and fragmented batches into small `B=1..2` launches.
 - **Verdict:** **REJECTED** (keep stock aspect-sorted tight batching `bw >= 320` with `CER = 0.0000%`).
 
@@ -92,4 +92,9 @@
 - **Best L0 Zero-Drift (`native-950m-l0-final`, 6 reps + stream):** **`24,084.28 ms`** (**`37.31×`** vs ORT-CPU, `CER = 0.0000%`, `Box Hmean = 1.000`, `VRAM = 1,489 MiB`, `flags = []`).
 - **Best L1 (`native-950m-l1-final`, bimodal, 6 reps + stream):** **`21,641.44 ms`** (**`41.52×`** vs ORT-CPU, **`5.03×`** vs OV-CPU, `0.554 pg/s`, stream `0.556 pg/s`, `CER = 0.055%`, `Box Hmean = 1.000`, `VRAM = 1,469 MiB`, `flags = []`).
 - **100-Page Continuous Soak (`best-config.json` = `native-950m-p2-graphs`):** `196.96 s` (`0.508 pg/s`, `p50 = 922.65 ms`), `Peak VRAM = 1,476 MiB` (flat `1,476 MiB` from page 20→100, `drift = 18.5 MiB < 20`), `sm_clk = 1,124 MHz` flat, `Peak RAM = 0.478 GiB`, `CER = 0.048%`, `286/286` lines, **`SOAK TEST PASSED 100%!`**.
+
+### [2026-12-14 01:50] Phase 5 — Real-World Production E2E Hardening & Zero-Patch Standalone Auto-Hook
+- **Root Cause Discovered in Real-World E2E:** Extreme skinny strips (e.g., `82×1000`) upscaled ~9× by `Det.limit_type="min"` (`736`) into `(1, 3, 8960, 736)` (`6.59M px`) caused `ensure_arena()` to allocate past 2 GB VRAM (`1,997 MiB` WDDM spill), while diverse invoice dimensions accumulated unbounded single-use `cuGraphExec_t` handles.
+- **Fixes:** Enforced hard `1,150 MiB` arena cap in `engine.cpp`, atomic stale-graph destruction on arena realloc, hot-shape CUDA Graph capture (`hit_count >= 2`) with `16-Graph` LRU eviction, and a `3.0M px -> 2.4M px` extreme-aspect-ratio Det guard in `CudaSm50InferSession` (0% effect on standard and 4K-capped `2000×1500` pages). Reduced real-world 155-item E2E peak VRAM from **`1,997 -> 1,296 MiB`** (`-701 MiB`) and improved batch speed by `7.4%` with 100% accuracy parity.
+- **Standalone Auto-Hook Packaging (`src/rapidocr_cuda_sm50/` + `scripts/install_standalone.py`):** Decoupled production runtime from this dev repo into a self-contained `site-packages/rapidocr_cuda_sm50` package with a stdlib-only `MetaPathFinder` `.pth` hook that leaves official `site-packages/rapidocr/` 100% unmodified and survives `pip install -U rapidocr`.
 

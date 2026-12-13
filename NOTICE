@@ -1,0 +1,34 @@
+RapidOCR-950M
+Copyright 2026 RapidOCR-950M Contributors
+
+This product includes original software developed for RapidOCR-950M and is
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+No upstream RapidOCR source code, PaddleOCR model weights, or NVIDIA CUDA/cuBLAS
+binaries are vendored or redistributed in this repository.
+
+Third-Party Components & Attributions:
+
+1. RapidOCR (https://github.com/RapidAI/RapidOCR)
+   - License: Apache License, Version 2.0
+   - Usage: Runtime OCR pipeline dependency and InferSession interface.
+
+2. PaddleOCR (https://github.com/PaddlePaddle/PaddleOCR)
+   - License: Apache License, Version 2.0
+   - Usage: Upstream PP-OCRv6_medium and PP-OCRv5 orientation models are
+     downloaded locally by RapidOCR at user request. Per Apache-2.0 Section 4
+     and RapidOCR's MODEL_LICENSES.md, any user who redistributes locally
+     compiled `.r950m` artifacts derived from PaddleOCR weights must retain
+     the Apache-2.0 license, upstream copyright notices, and modification
+     notices.
+
+3. NVIDIA CUDA Toolkit / cuBLAS 12
+   - License: Proprietary NVIDIA CUDA End User License Agreement (EULA)
+   - Usage: Not bundled or redistributed in this repository. Users install
+     required NVIDIA runtime wheels (e.g., `nvidia-cublas-cu12`) locally under
+     NVIDIA's own license terms.
+
+4. Optimization Methodology
+   - Roofline-first ceiling modeling, serialized A/B verification, and
+     append-only experiment ledger workflow inspired by
+     https://github.com/sybil-solutions/inference-optimisation-skill.
